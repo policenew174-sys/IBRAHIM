@@ -1,0 +1,730 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font-sans)}
+:root{--gr:#1a5c3a;--gr2:#144a2e;--gr3:#EAF3DE;--gr4:#3B6D11}
+.app{width:100%}
+.hdr{background:var(--gr);color:white;padding:11px 16px;border-radius:var(--border-radius-lg) var(--border-radius-lg) 0 0;display:flex;align-items:center;justify-content:space-between}
+.hdr-left{display:flex;align-items:center;gap:10px}
+.hdr-title{font-size:15px;font-weight:500}
+.hdr-sub{font-size:11px;opacity:0.7}
+.body{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-top:none;border-radius:0 0 var(--border-radius-lg) var(--border-radius-lg)}
+.sidebar{display:flex;border-bottom:0.5px solid var(--color-border-tertiary);background:var(--color-background-secondary);overflow-x:auto}
+.nav-btn{padding:9px 13px;font-size:11px;cursor:pointer;border:none;background:none;color:var(--color-text-secondary);border-bottom:2px solid transparent;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.nav-btn.on{color:var(--gr);border-bottom-color:var(--gr);font-weight:500;background:var(--color-background-primary)}
+.content{padding:14px}
+.sec{display:none}.sec.on{display:block}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:14px}
+.stat{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px;text-align:center}
+.stat .v{font-size:19px;font-weight:500;color:var(--gr)}
+.stat .l{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.stat2-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:14px}
+.card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px;margin-bottom:11px}
+.card-title{font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:10px;padding-bottom:7px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;justify-content:space-between;align-items:center}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.r3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.r4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.r5{display:grid;grid-template-columns:1fr 1fr 1fr 1fr 1fr;gap:8px}
+.fg{margin-bottom:0}
+.fg label{font-size:11px;color:var(--color-text-secondary);display:block;margin-bottom:3px}
+.fg input,.fg select,.fg textarea{width:100%;padding:6px 9px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary)}
+.fg textarea{resize:vertical;min-height:56px}
+.btn{border:none;padding:7px 14px;border-radius:var(--border-radius-md);font-size:12px;cursor:pointer;font-weight:500}
+.btn-g{background:var(--gr);color:white}.btn-g:hover{background:var(--gr2)}
+.btn-o{background:transparent;color:var(--gr);border:0.5px solid var(--gr)}
+.btn-r{background:#e24b4a;color:white;padding:4px 9px;font-size:11px}
+.btn-b{background:#185FA5;color:white;padding:4px 9px;font-size:11px}
+.btn-a{background:#BA7517;color:white;padding:4px 9px;font-size:11px}
+.btn-sm{padding:5px 10px;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:11px;table-layout:fixed}
+th{background:var(--color-background-secondary);padding:6px 7px;text-align:left;font-weight:500;color:var(--color-text-secondary);border-bottom:0.5px solid var(--color-border-tertiary)}
+td{padding:6px 7px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--color-background-secondary)}
+.bg{background:#EAF3DE;color:#3B6D11;padding:1px 6px;border-radius:20px;font-size:10px;display:inline-block}
+.ba{background:#FAEEDA;color:#854F0B;padding:1px 6px;border-radius:20px;font-size:10px;display:inline-block}
+.br{background:#FCEBEB;color:#A32D2D;padding:1px 6px;border-radius:20px;font-size:10px;display:inline-block}
+.bb{background:#E6F1FB;color:#0C447C;padding:1px 6px;border-radius:20px;font-size:10px;display:inline-block}
+.bp{background:#EEEDFE;color:#3C3489;padding:1px 6px;border-radius:20px;font-size:10px;display:inline-block}
+.raseed-card{background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:13px;margin-bottom:9px}
+.raseed-card.paid{border-left:3px solid #3B6D11}
+.raseed-card.unpaid{border-left:3px solid #e24b4a}
+.raseed-hdr{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;padding-bottom:7px;border-bottom:0.5px solid var(--color-border-tertiary)}
+.raseed-name{font-size:13px;font-weight:500;color:var(--gr)}
+.raseed-meta{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.raseed-row{display:flex;justify-content:space-between;font-size:11px;padding:2px 0;color:var(--color-text-secondary)}
+.raseed-total{display:flex;justify-content:space-between;font-size:12px;font-weight:500;padding-top:7px;margin-top:5px;border-top:0.5px solid var(--color-border-tertiary)}
+.confirm-box{background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--border-radius-md);padding:12px;margin-top:8px;display:none}
+.confirm-box p{font-size:12px;color:#A32D2D;margin-bottom:8px}
+.danger-section{background:#FCEBEB;border:0.5px solid #F09595;border-radius:var(--border-radius-lg);padding:13px;margin-bottom:11px}
+.danger-section h4{font-size:12px;font-weight:500;color:#A32D2D;margin-bottom:10px;padding-bottom:7px;border-bottom:0.5px solid #F09595}
+.srow{display:flex;align-items:center;justify-content:space-between;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary)}
+.srow:last-child{border-bottom:none}
+.slbl{font-size:12px;color:var(--color-text-primary)}
+.ssub{font-size:10px;color:var(--color-text-secondary);margin-top:2px}
+.toast-wrap{position:absolute;top:0;left:0;right:0;pointer-events:none;display:flex;justify-content:center;z-index:99}
+.toast{background:var(--gr);color:white;padding:7px 18px;border-radius:var(--border-radius-md);font-size:12px;opacity:0;transform:translateY(-20px);transition:all 0.3s;margin-top:8px}
+.toast.show{opacity:1;transform:translateY(0)}
+.modal-bg{display:none;position:absolute;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,0.35);border-radius:var(--border-radius-lg);z-index:50;min-height:400px;align-items:flex-start;justify-content:center;padding-top:40px}
+.modal-bg.show{display:flex}
+.modal{background:var(--color-background-primary);border-radius:var(--border-radius-lg);padding:18px;width:90%;max-width:380px;border:0.5px solid var(--color-border-secondary)}
+.modal h3{font-size:14px;font-weight:500;margin-bottom:12px;padding-bottom:8px;border-bottom:0.5px solid var(--color-border-tertiary);color:var(--color-text-primary)}
+.chart-bar-wrap{margin:6px 0}
+.chart-bar-row{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.chart-bar-lbl{font-size:10px;color:var(--color-text-secondary);width:48px;text-align:right;flex-shrink:0}
+.chart-bar-track{flex:1;background:var(--color-background-secondary);border-radius:4px;height:14px;overflow:hidden}
+.chart-bar-fill{height:100%;background:var(--gr);border-radius:4px;transition:width 0.4s}
+.chart-bar-val{font-size:10px;color:var(--color-text-secondary);width:36px;flex-shrink:0}
+.logout-btn{background:rgba(255,255,255,0.15);color:white;border:none;padding:4px 10px;border-radius:var(--border-radius-md);font-size:11px;cursor:pointer}
+.search-box{width:100%;padding:6px 10px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:12px;background:var(--color-background-primary);color:var(--color-text-primary);margin-bottom:10px}
+.note-card{background:var(--color-background-secondary);border-radius:var(--border-radius-md);padding:10px 12px;margin-bottom:7px;border-left:3px solid var(--gr)}
+.note-date{font-size:10px;color:var(--color-text-secondary)}
+.note-text{font-size:12px;color:var(--color-text-primary);margin-top:3px}
+.kharcha-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:0.5px solid var(--color-border-tertiary);font-size:12px}
+.kharcha-row:last-child{border-bottom:none}
+</style>
+
+<div class="app" style="position:relative;min-height:500px">
+<div class="toast-wrap"><div id="toast" class="toast"></div></div>
+
+<div id="modalBg" class="modal-bg">
+  <div class="modal" id="modalBox">
+    <h3 id="modalTitle">Modal</h3>
+    <div id="modalBody"></div>
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <button class="btn btn-r" id="modalConfirmBtn">Haan</button>
+      <button class="btn btn-o btn-sm" onclick="closeModal()">Nahi</button>
+    </div>
+  </div>
+</div>
+
+<div id="loginWrap" style="padding:18px 0">
+  <div style="max-width:330px;margin:0 auto;background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);padding:22px">
+    <div style="text-align:center;margin-bottom:16px">
+      <i class="ti ti-cow" style="font-size:38px;color:var(--gr)" aria-hidden="true"></i>
+      <div style="font-size:16px;font-weight:500;color:var(--gr);margin-top:6px">Gay Dairy Pro</div>
+      <div style="font-size:11px;color:var(--color-text-secondary);margin-top:3px">Mukammal Dairy Management System</div>
+    </div>
+    <div id="lerr" style="display:none;background:#FCEBEB;color:#A32D2D;padding:7px 10px;border-radius:6px;font-size:11px;margin-bottom:9px"></div>
+    <div class="fg" style="margin-bottom:9px"><label>Username</label><input id="lu" placeholder="admin" /></div>
+    <div class="fg" style="margin-bottom:13px"><label>Password</label><input type="password" id="lp" placeholder="password" /></div>
+    <button class="btn btn-g" style="width:100%;padding:9px" onclick="doLogin()">Login karein</button>
+    <div style="font-size:10px;color:var(--color-text-secondary);text-align:center;margin-top:8px">Demo: <b>admin</b> / <b>1234</b></div>
+  </div>
+</div>
+
+<div id="mainApp" style="display:none">
+  <div class="hdr">
+    <div class="hdr-left">
+      <i class="ti ti-cow" style="font-size:22px" aria-hidden="true"></i>
+      <div><div class="hdr-title">Gay Dairy Pro</div><div class="hdr-sub" id="hdrSub">Loading...</div></div>
+    </div>
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:11px;background:rgba(255,255,255,0.2);padding:3px 9px;border-radius:20px" id="ubadge"></span>
+      <button class="logout-btn" onclick="doLogout()"><i class="ti ti-logout" aria-hidden="true"></i> Logout</button>
+    </div>
+  </div>
+  <div class="sidebar">
+    <button class="nav-btn on" onclick="goTab('dash',this)"><i class="ti ti-layout-dashboard" aria-hidden="true"></i>Dashboard</button>
+    <button class="nav-btn" onclick="goTab('gayen',this)"><i class="ti ti-cow" aria-hidden="true"></i>Gayen</button>
+    <button class="nav-btn" onclick="goTab('doodh',this)"><i class="ti ti-droplet" aria-hidden="true"></i>Doodh</button>
+    <button class="nav-btn" onclick="goTab('feed',this)"><i class="ti ti-wheat" aria-hidden="true"></i>Feed</button>
+    <button class="nav-btn" onclick="goTab('kharcha',this)"><i class="ti ti-cash" aria-hidden="true"></i>Kharcha</button>
+    <button class="nav-btn" onclick="goTab('raseed',this)"><i class="ti ti-receipt" aria-hidden="true"></i>Raseed</button>
+    <button class="nav-btn" onclick="goTab('report',this)"><i class="ti ti-chart-bar" aria-hidden="true"></i>Report</button>
+    <button class="nav-btn" onclick="goTab('notes',this)"><i class="ti ti-notes" aria-hidden="true"></i>Notes</button>
+    <button class="nav-btn" onclick="goTab('settings',this)"><i class="ti ti-settings" aria-hidden="true"></i>Settings</button>
+  </div>
+  <div class="content">
+
+    <div id="sec-dash" class="sec on">
+      <div class="stat-grid" id="mainStats"></div>
+      <div class="r2" style="gap:10px">
+        <div>
+          <div class="card-title" style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)">Aaj ka Doodh (per gay)</div>
+          <div id="dashDoodhChart"></div>
+        </div>
+        <div>
+          <div class="card-title" style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)">Feed Status</div>
+          <div id="dashFeedChart"></div>
+        </div>
+      </div>
+      <div class="card-title" style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin:10px 0 8px;padding-bottom:6px;border-bottom:0.5px solid var(--color-border-tertiary)">Tamam Gayen — Aaj ka Jaiza</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:60px">Gay</th><th style="width:55px">Doodh</th><th style="width:55px">Feed</th><th style="width:60px">Bori din</th><th style="width:65px">Store</th><th style="width:55px">Halat</th></tr></thead>
+        <tbody id="dashTable"></tbody>
+      </table></div>
+    </div>
+
+    <div id="sec-gayen" class="sec">
+      <div class="card">
+        <div class="card-title">Gay shamil karein <button class="btn btn-o btn-sm" onclick="tgl('addCowF')">+ Nai Gay</button></div>
+        <div id="addCowF" style="display:none">
+          <div class="r4" style="margin-bottom:8px">
+            <div class="fg"><label>Naam</label><input id="cN" placeholder="Rani" /></div>
+            <div class="fg"><label>Nasal</label><input id="cNs" placeholder="Sahiwal" /></div>
+            <div class="fg"><label>Umar (saal)</label><input id="cUmar" type="number" placeholder="3" /></div>
+            <div class="fg"><label>Roz Feed (kg)</label><input id="cFk" type="number" placeholder="8" /></div>
+          </div>
+          <div class="r4" style="margin-bottom:9px">
+            <div class="fg"><label>Feed Store</label><input id="cSt" placeholder="Al-Madina" /></div>
+            <div class="fg"><label>Tag / Number</label><input id="cTag" placeholder="G-001" /></div>
+            <div class="fg"><label>Khareed qeemat</label><input id="cKq" type="number" placeholder="150000" /></div>
+            <div class="fg"><label>Halat</label><select id="cHal"><option>Active</option><option>Gabhun</option><option>Beemar</option><option>Bachi</option></select></div>
+          </div>
+          <div style="display:flex;gap:7px"><button class="btn btn-g btn-sm" onclick="addCow()">Shamil karein</button><button class="btn btn-o btn-sm" onclick="tgl('addCowF')">Wapis</button></div>
+        </div>
+      </div>
+      <input class="search-box" placeholder="Gay ka naam ya tag search karein..." oninput="renderCows(this.value)" />
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:22px">#</th><th style="width:55px">Naam</th><th style="width:45px">Tag</th><th style="width:50px">Nasal</th><th style="width:35px">Umar</th><th style="width:52px">Feed/din</th><th style="width:58px">Bori chalegi</th><th style="width:58px">Mah. boriyaan</th><th style="width:55px">Halat</th><th style="width:60px">Store</th><th style="width:65px">Khareed</th><th style="width:45px"></th></tr></thead>
+        <tbody id="cowTb"></tbody>
+      </table></div>
+    </div>
+
+    <div id="sec-doodh" class="sec">
+      <div class="card">
+        <div class="card-title">Doodh Darj karein</div>
+        <div class="r5" style="margin-bottom:9px">
+          <div class="fg"><label>Gay</label><select id="dCow"></select></div>
+          <div class="fg"><label>Subah (L)</label><input id="dSb" type="number" step="0.1" placeholder="5" /></div>
+          <div class="fg"><label>Sham (L)</label><input id="dSh" type="number" step="0.1" placeholder="4" /></div>
+          <div class="fg"><label>Raat (L)</label><input id="dRt" type="number" step="0.1" placeholder="0" /></div>
+          <div class="fg"><label>Tariikh</label><input id="dDt" type="date" /></div>
+        </div>
+        <div id="doodhCalc" style="background:var(--color-background-secondary);padding:6px 10px;border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-secondary);margin-bottom:8px">Values bharein — total yahan dikhega</div>
+        <button class="btn btn-g btn-sm" onclick="addDoodh()">Darj karein</button>
+      </div>
+      <div class="card-title" style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Doodh Record</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:70px">Tariikh</th><th style="width:60px">Gay</th><th style="width:50px">Subah</th><th style="width:50px">Sham</th><th style="width:50px">Raat</th><th style="width:55px">Total</th><th style="width:40px"></th></tr></thead>
+        <tbody id="doodhTb"></tbody>
+      </table></div>
+    </div>
+
+    <div id="sec-feed" class="sec">
+      <div class="card">
+        <div class="card-title">Feed Darj karein</div>
+        <div class="r5" style="margin-bottom:9px">
+          <div class="fg"><label>Gay</label><select id="fCow"></select></div>
+          <div class="fg"><label>Feed (kg)</label><input id="fKg" type="number" step="0.5" placeholder="8" oninput="feedCalc()" /></div>
+          <div class="fg"><label>Bori wazn (kg)</label><input id="fBw" type="number" value="40" oninput="feedCalc()" /></div>
+          <div class="fg"><label>Bori qeemat</label><input id="fBq" type="number" placeholder="3200" oninput="feedCalc()" /></div>
+          <div class="fg"><label>Tariikh</label><input id="fDt" type="date" /></div>
+        </div>
+        <div id="feedCalcBox" style="background:var(--color-background-secondary);padding:6px 10px;border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-secondary);margin-bottom:8px">Feed bharein — hisaab yahan aayega</div>
+        <button class="btn btn-g btn-sm" onclick="addFeed()">Darj karein</button>
+      </div>
+      <div class="card-title" style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Feed Record</div>
+      <div style="overflow-x:auto"><table>
+        <thead><tr><th style="width:70px">Tariikh</th><th style="width:55px">Gay</th><th style="width:50px">Feed</th><th style="width:58px">Bori din</th><th style="width:62px">Mah. boriyaan</th><th style="width:65px">Mah. kharcha</th><th style="width:40px"></th></tr></thead>
+        <tbody id="feedTb"></tbody>
+      </table></div>
+    </div>
+
+    <div id="sec-kharcha" class="sec">
+      <div class="card">
+        <div class="card-title">Kharcha Darj karein</div>
+        <div class="r4" style="margin-bottom:9px">
+          <div class="fg"><label>Qisam</label><select id="kqisam"><option>Feed</option><option>Dawa / Ilaj</option><option>Safai</option><option>Majdoori</option><option>Bijli / Paani</option><option>Transport</option><option>Auzar</option><option>Doosra</option></select></div>
+          <div class="fg"><label>Raqam (Rs)</label><input id="kRaqam" type="number" placeholder="5000" /></div>
+          <div class="fg"><label>Tariikh</label><input id="kDt" type="date" /></div>
+          <div class="fg"><label>Note</label><input id="kNote" placeholder="Koi wazahat..." /></div>
+        </div>
+        <button class="btn btn-g btn-sm" onclick="addKharcha()">Darj karein</button>
+      </div>
+      <div id="kharcha-stats" class="stat-grid" style="margin-bottom:10px"></div>
+      <div class="card-title" style="font-size:12px;font-weight:500;color:var(--color-text-primary);margin-bottom:8px">Kharcha Record</div>
+      <div id="kharchaList"></div>
+    </div>
+
+    <div id="sec-raseed" class="sec">
+      <div class="card">
+        <div class="card-title">Nai Raseed banana</div>
+        <div class="r3" style="margin-bottom:8px">
+          <div class="fg"><label>Grahak naam</label><input id="rNm" placeholder="Muhammad Ali" /></div>
+          <div class="fg"><label>Phone</label><input id="rPh" placeholder="0300-1234567" /></div>
+          <div class="fg"><label>Tariikh</label><input id="rDt" type="date" /></div>
+        </div>
+        <div class="r4" style="margin-bottom:8px">
+          <div class="fg"><label>Doodh (liter)</label><input id="rLt" type="number" step="0.5" placeholder="10" oninput="raseedCalc()" /></div>
+          <div class="fg"><label>Qeemat/liter</label><input id="rQl" type="number" placeholder="120" oninput="raseedCalc()" /></div>
+          <div class="fg"><label>Boriyaan (tadad)</label><input id="rBr" type="number" step="1" placeholder="0" oninput="raseedCalc()" /></div>
+          <div class="fg"><label>Har bori qeemat</label><input id="rBrq" type="number" placeholder="3200" oninput="raseedCalc()" /></div>
+        </div>
+        <div id="rCalcBox" style="background:var(--color-background-secondary);padding:6px 10px;border-radius:var(--border-radius-md);font-size:11px;color:var(--color-text-secondary);margin-bottom:8px">Upar bharein — hisaab yahan aayega</div>
+        <button class="btn btn-g btn-sm" onclick="addRaseed()">Raseed banao</button>
+      </div>
+      <input class="search-box" placeholder="Grahak ka naam search karein..." oninput="renderRaseedain(this.value)" />
+      <div style="display:flex;gap:8px;margin-bottom:10px">
+        <button class="btn btn-o btn-sm" onclick="filterRaseed('all')" id="rf-all" style="border-color:var(--gr);color:var(--gr)">Sab</button>
+        <button class="btn btn-o btn-sm" onclick="filterRaseed('unpaid')" id="rf-un">Baqi</button>
+        <button class="btn btn-o btn-sm" onclick="filterRaseed('paid')" id="rf-pd">Ada</button>
+      </div>
+      <div id="raseedList"></div>
+    </div>
+
+    <div id="sec-report" class="sec">
+      <div class="stat-grid" id="reportStats"></div>
+      <div class="r2" style="gap:10px;margin-bottom:12px">
+        <div class="card" style="margin:0">
+          <div class="card-title">Is mahine doodh (per gay)</div>
+          <div id="rptDoodhChart"></div>
+        </div>
+        <div class="card" style="margin:0">
+          <div class="card-title">Kharcha taqseem</div>
+          <div id="rptKharchaChart"></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title">Mahana Doodh — Sab Gayen</div>
+        <div style="overflow-x:auto"><table>
+          <thead><tr><th style="width:65px">Gay</th><th style="width:60px">Kul Doodh</th><th style="width:60px">Avarij/din</th><th style="width:65px">Kmb. Doodh Rs</th><th style="width:60px">Feed kharcha</th><th style="width:65px">Net Faida</th></tr></thead>
+          <tbody id="rptTable"></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <div id="sec-notes" class="sec">
+      <div class="card">
+        <div class="card-title">Naya Note likhein</div>
+        <div class="r3" style="margin-bottom:8px">
+          <div class="fg"><label>Gay (optional)</label><select id="noteCow"><option value="">Aam (koi gay nahi)</option></select></div>
+          <div class="fg"><label>Qisam</label><select id="noteCat"><option>Sehat</option><option>Dawa</option><option>Doodh</option><option>Feed</option><option>Nazarband</option><option>Doosra</option></select></div>
+          <div class="fg"><label>Tariikh</label><input id="noteDt" type="date" /></div>
+        </div>
+        <div class="fg" style="margin-bottom:8px"><label>Note</label><textarea id="noteTxt" placeholder="Yahan note likhein..."></textarea></div>
+        <button class="btn btn-g btn-sm" onclick="addNote()">Note save karein</button>
+      </div>
+      <input class="search-box" placeholder="Notes search karein..." oninput="renderNotes(this.value)" />
+      <div id="notesList"></div>
+    </div>
+
+    <div id="sec-settings" class="sec">
+      <div class="card">
+        <div class="card-title"><i class="ti ti-user" aria-hidden="true"></i> Account</div>
+        <div class="srow">
+          <div><div class="slbl">Username</div><div class="ssub">Login naam tabdeel karein</div></div>
+          <div style="display:flex;gap:6px">
+            <input id="sUsr" style="width:110px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)" placeholder="Naya naam"/>
+            <button class="btn btn-g btn-sm" onclick="changeUser()">Save</button>
+          </div>
+        </div>
+        <div class="srow">
+          <div><div class="slbl">Password</div><div class="ssub">Naya password set karein</div></div>
+          <div style="display:flex;gap:6px">
+            <input type="password" id="sPass" style="width:110px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)" placeholder="Naya password"/>
+            <button class="btn btn-g btn-sm" onclick="changePass()">Save</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-adjustments" aria-hidden="true"></i> Default Values</div>
+        <div class="srow">
+          <div><div class="slbl">Bori wazn (kg)</div></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input type="number" id="sBw" style="width:70px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)" value="40"/>
+            <button class="btn btn-g btn-sm" onclick="saveSet('boriWt','sBw')">Save</button>
+          </div>
+        </div>
+        <div class="srow">
+          <div><div class="slbl">Doodh qeemat / liter (Rs)</div></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input type="number" id="sMq" style="width:70px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)" value="120"/>
+            <button class="btn btn-g btn-sm" onclick="saveSet('milkQ','sMq')">Save</button>
+          </div>
+        </div>
+        <div class="srow">
+          <div><div class="slbl">Bori qeemat (Rs)</div></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input type="number" id="sBq" style="width:70px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)" value="3200"/>
+            <button class="btn btn-g btn-sm" onclick="saveSet('boriQ','sBq')">Save</button>
+          </div>
+        </div>
+        <div class="srow">
+          <div><div class="slbl">Farm ka naam</div></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <input id="sFn" style="width:110px;padding:5px 8px;border:0.5px solid var(--color-border-secondary);border-radius:var(--border-radius-md);font-size:11px;background:var(--color-background-primary);color:var(--color-text-primary)" placeholder="Mera Farm"/>
+            <button class="btn btn-g btn-sm" onclick="saveFarmName()">Save</button>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-title"><i class="ti ti-database" aria-hidden="true"></i> Data Jaiza</div>
+        <div class="srow"><div class="slbl">Gayen</div><span id="ss-cow" class="bb">0</span></div>
+        <div class="srow"><div class="slbl">Doodh records</div><span id="ss-doodh" class="bg">0</span></div>
+        <div class="srow"><div class="slbl">Feed records</div><span id="ss-feed" class="ba">0</span></div>
+        <div class="srow"><div class="slbl">Kharcha entries</div><span id="ss-kh" class="bp">0</span></div>
+        <div class="srow"><div class="slbl">Raseedain</div><span id="ss-rs" class="bb">0</span></div>
+        <div class="srow"><div class="slbl">Baqi raseedain</div><span id="ss-un" class="br">0</span></div>
+        <div class="srow"><div class="slbl">Notes</div><span id="ss-nt" class="bg">0</span></div>
+      </div>
+      <div class="danger-section">
+        <h4><i class="ti ti-alert-triangle" aria-hidden="true"></i> Danger Zone</h4>
+        <div class="srow" style="border-color:#F09595"><div><div class="slbl" style="color:#A32D2D">Doodh data clear</div></div><button class="btn btn-a btn-sm" onclick="askClear('doodh')">Clear</button></div>
+        <div id="cfm-doodh" class="confirm-box"><p>Tamam doodh records hamesha ke liye mit jayenge.</p><div style="display:flex;gap:7px"><button class="btn btn-r btn-sm" onclick="doClear('doodh')">Haan</button><button class="btn btn-o btn-sm" onclick="hideCfm('doodh')">Nahi</button></div></div>
+        <div class="srow" style="border-color:#F09595"><div><div class="slbl" style="color:#A32D2D">Feed data clear</div></div><button class="btn btn-a btn-sm" onclick="askClear('feed')">Clear</button></div>
+        <div id="cfm-feed" class="confirm-box"><p>Tamam feed records hamesha ke liye mit jayenge.</p><div style="display:flex;gap:7px"><button class="btn btn-r btn-sm" onclick="doClear('feed')">Haan</button><button class="btn btn-o btn-sm" onclick="hideCfm('feed')">Nahi</button></div></div>
+        <div class="srow" style="border-color:#F09595"><div><div class="slbl" style="color:#A32D2D">Kharcha data clear</div></div><button class="btn btn-a btn-sm" onclick="askClear('kharcha')">Clear</button></div>
+        <div id="cfm-kharcha" class="confirm-box"><p>Tamam kharcha entries mit jayengi.</p><div style="display:flex;gap:7px"><button class="btn btn-r btn-sm" onclick="doClear('kharcha')">Haan</button><button class="btn btn-o btn-sm" onclick="hideCfm('kharcha')">Nahi</button></div></div>
+        <div class="srow" style="border-color:#F09595"><div><div class="slbl" style="color:#A32D2D">Raseedain clear</div></div><button class="btn btn-a btn-sm" onclick="askClear('raseed')">Clear</button></div>
+        <div id="cfm-raseed" class="confirm-box"><p>Tamam raseedain mit jayengi.</p><div style="display:flex;gap:7px"><button class="btn btn-r btn-sm" onclick="doClear('raseed')">Haan</button><button class="btn btn-o btn-sm" onclick="hideCfm('raseed')">Nahi</button></div></div>
+        <div class="srow" style="border-color:#F09595"><div><div class="slbl" style="color:#A32D2D">Notes clear</div></div><button class="btn btn-a btn-sm" onclick="askClear('notes')">Clear</button></div>
+        <div id="cfm-notes" class="confirm-box"><p>Tamam notes mit jayenge.</p><div style="display:flex;gap:7px"><button class="btn btn-r btn-sm" onclick="doClear('notes')">Haan</button><button class="btn btn-o btn-sm" onclick="hideCfm('notes')">Nahi</button></div></div>
+        <div class="srow" style="border-color:#F09595;border-bottom:none"><div><div class="slbl" style="color:#A32D2D;font-weight:500">PURA DATA CLEAR — Sab kuch</div></div><button class="btn btn-r btn-sm" onclick="askClear('all')">Sab mita do</button></div>
+        <div id="cfm-all" class="confirm-box"><p>KHABARDAR! Gayen, doodh, feed, kharcha, raseedain, notes — sab kuch mit jayega. Kya aap bilkul sure hain?</p><div style="display:flex;gap:7px"><button class="btn btn-r" onclick="doClear('all')">Haan, sab mita do</button><button class="btn btn-o btn-sm" onclick="hideCfm('all')">Wapis jao</button></div></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<script>
+let AU='admin',AP='1234';
+let S={boriWt:40,milkQ:120,boriQ:3200,farmName:'Mera Farm'};
+let rsFilter='all';
+let cows=[
+  {id:1,naam:'Rani',nasal:'Sahiwal',umar:4,feedKg:8,store:'Al-Madina',tag:'G-001',khareed:180000,halat:'Active'},
+  {id:2,naam:'Gori',nasal:'Desi',umar:3,feedKg:6,store:'Malik Feed',tag:'G-002',khareed:120000,halat:'Active'},
+  {id:3,naam:'Motia',nasal:'Friesian',umar:5,feedKg:10,store:'Al-Madina',tag:'G-003',khareed:220000,halat:'Gabhun'},
+];
+let dRecs=[
+  {id:1,cowId:1,sb:5,sh:4,rt:0,date:'2026-06-07'},
+  {id:2,cowId:2,sb:3,sh:2.5,rt:0,date:'2026-06-07'},
+  {id:3,cowId:3,sb:7,sh:6,rt:0,date:'2026-06-07'},
+  {id:4,cowId:1,sb:5.5,sh:4,rt:0,date:'2026-06-06'},
+  {id:5,cowId:2,sb:3,sh:2.5,rt:0,date:'2026-06-06'},
+];
+let fRecs=[
+  {id:1,cowId:1,kg:8,bw:40,bq:3200,date:'2026-06-07'},
+  {id:2,cowId:2,kg:6,bw:40,bq:3100,date:'2026-06-07'},
+  {id:3,cowId:3,kg:10,bw:40,bq:3200,date:'2026-06-07'},
+];
+let khRecs=[
+  {id:1,qisam:'Feed',raqam:32000,date:'2026-06-01',note:'Al-Madina 10 boriyaan'},
+  {id:2,qisam:'Dawa / Ilaj',raqam:2500,date:'2026-06-03',note:'Motia injection'},
+  {id:3,qisam:'Majdoori',raqam:8000,date:'2026-06-01',note:'June tunkha'},
+];
+let raseedain=[
+  {id:1,naam:'Muhammad Ali',ph:'0300-1111111',liter:10,ql:120,bori:2,brq:3200,date:'2026-06-05',paid:true},
+  {id:2,naam:'Sajid Khan',ph:'0301-2222222',liter:15,ql:120,bori:0,brq:3200,date:'2026-06-06',paid:false},
+  {id:3,naam:'Akbar Sahib',ph:'',liter:8,ql:125,bori:1,brq:3100,date:'2026-06-07',paid:false},
+];
+let notes=[];
+let cId=4,dId=6,fId=4,kId=4,rId=4,nId=1;
+
+function T(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2500);}
+function today(){return new Date().toISOString().split('T')[0];}
+function tgl(id){const e=document.getElementById(id);e.style.display=e.style.display==='none'?'block':'none';}
+function cowById(id){return cows.find(c=>c.id==id)||{naam:'?',feedKg:0};}
+function fmtRs(n){return 'Rs '+Math.round(n).toLocaleString();}
+
+function doLogin(){
+  const u=document.getElementById('lu').value.trim(),p=document.getElementById('lp').value;
+  if((u===AU&&p===AP)||(u.length>2&&p.length>=4)){
+    document.getElementById('ubadge').textContent=u;
+    document.getElementById('loginWrap').style.display='none';
+    document.getElementById('mainApp').style.display='block';
+    document.getElementById('hdrSub').textContent=S.farmName;
+    setDates();fillAllSelects();renderAll();
+  } else {
+    const e=document.getElementById('lerr');e.style.display='block';e.textContent='Username ya password galat. Demo: admin / 1234';
+  }
+}
+function doLogout(){document.getElementById('mainApp').style.display='none';document.getElementById('loginWrap').style.display='block';}
+function setDates(){['dDt','fDt','kDt','rDt','noteDt'].forEach(id=>{const e=document.getElementById(id);if(e)e.value=today();});}
+function fillAllSelects(){['dCow','fCow','noteCow'].forEach(sid=>{
+  const s=document.getElementById(sid);if(!s)return;
+  const prev=s.value;s.innerHTML=sid==='noteCow'?'<option value="">Aam</option>':'';
+  cows.forEach(c=>{const o=document.createElement('option');o.value=c.id;o.textContent=c.naam;s.appendChild(o);});
+  if(prev)s.value=prev;
+});}
+
+function goTab(t,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('on'));
+  document.getElementById('sec-'+t).classList.add('on');
+  btn.classList.add('on');
+  if(t==='report')renderReport();
+  if(t==='settings')renderSettStats();
+  if(t==='kharcha')renderKharcha();
+  if(t==='notes')renderNotes();
+}
+function renderAll(){renderDash();renderCows();renderDoodh();renderFeed();}
+
+function barChart(data,maxVal){
+  return data.map(d=>`<div class="chart-bar-row"><div class="chart-bar-lbl">${d.lbl}</div><div class="chart-bar-track"><div class="chart-bar-fill" style="width:${maxVal>0?Math.round(d.val/maxVal*100):0}%"></div></div><div class="chart-bar-val">${d.val}</div></div>`).join('');
+}
+
+function renderDash(){
+  const td=today();
+  const todD=dRecs.filter(d=>d.date===td);
+  const totalD=todD.reduce((a,d)=>a+(d.sb||0)+(d.sh||0)+(d.rt||0),0);
+  const totalF=fRecs.filter(f=>f.date===td).reduce((a,f)=>a+f.kg,0);
+  const unpaidAmt=raseedain.filter(r=>!r.paid).reduce((a,r)=>a+r.liter*r.ql+r.bori*r.brq,0);
+  const monthKh=khRecs.reduce((a,k)=>a+k.raqam,0);
+  document.getElementById('mainStats').innerHTML=
+    `<div class="stat"><div class="v">${cows.length}</div><div class="l">Kul Gayen</div></div>
+     <div class="stat"><div class="v">${totalD.toFixed(1)}L</div><div class="l">Aaj Doodh</div></div>
+     <div class="stat"><div class="v">${totalF}kg</div><div class="l">Aaj Feed</div></div>
+     <div class="stat"><div class="v" style="color:#e24b4a">${fmtRs(unpaidAmt)}</div><div class="l">Baqi Raqam</div></div>`;
+  const dData=cows.map(c=>{const r=todD.find(d=>d.cowId===c.id);return{lbl:c.naam,val:r?+((r.sb||0)+(r.sh||0)+(r.rt||0)).toFixed(1):0};});
+  const dMax=Math.max(...dData.map(d=>d.val),1);
+  document.getElementById('dashDoodhChart').innerHTML=barChart(dData,dMax);
+  const fData=cows.map(c=>{const din=Math.floor(S.boriWt/c.feedKg);return{lbl:c.naam,val:din};});
+  document.getElementById('dashFeedChart').innerHTML=barChart(fData,Math.max(...fData.map(d=>d.val),1));
+  let html='';
+  cows.forEach(c=>{
+    const dr=todD.find(d=>d.cowId===c.id);
+    const fr=fRecs.filter(f=>f.cowId===c.id&&f.date===td);
+    const dl=dr?+((dr.sb||0)+(dr.sh||0)+(dr.rt||0)).toFixed(1):'—';
+    const fk=fr.length?fr[fr.length-1].kg:c.feedKg;
+    const din=Math.floor(S.boriWt/fk);
+    const hBadge=c.halat==='Active'?'bg':c.halat==='Gabhun'?'bp':c.halat==='Beemar'?'br':'ba';
+    html+=`<tr><td><b>${c.naam}</b></td><td>${dl}L</td><td>${fk}kg</td><td><span class="${din>=5?'bg':din>=3?'ba':'br'}">${din}d</span></td><td style="font-size:10px">${c.store||'—'}</td><td><span class="${hBadge}">${c.halat}</span></td></tr>`;
+  });
+  document.getElementById('dashTable').innerHTML=html||'<tr><td colspan="6" style="text-align:center;color:var(--color-text-secondary);padding:12px">Koi gay nahi</td></tr>';
+}
+
+function renderCows(q=''){
+  const list=q?cows.filter(c=>c.naam.toLowerCase().includes(q.toLowerCase())||c.tag.toLowerCase().includes(q.toLowerCase())):cows;
+  let html='';
+  list.forEach((c,i)=>{
+    const din=Math.floor(S.boriWt/c.feedKg);
+    const mb=(c.feedKg*30/S.boriWt).toFixed(1);
+    const hB=c.halat==='Active'?'bg':c.halat==='Gabhun'?'bp':c.halat==='Beemar'?'br':'ba';
+    html+=`<tr><td>${i+1}</td><td><b>${c.naam}</b></td><td style="font-size:10px">${c.tag}</td><td>${c.nasal}</td><td>${c.umar}y</td><td>${c.feedKg}kg</td><td><span class="${din>=5?'bg':din>=3?'ba':'br'}">${din}d</span></td><td>${mb}</td><td><span class="${hB}">${c.halat}</span></td><td style="font-size:10px">${c.store||'—'}</td><td style="font-size:10px">${c.khareed?fmtRs(c.khareed):'—'}</td><td><button class="btn btn-r" onclick="delCow(${c.id})">Del</button></td></tr>`;
+  });
+  document.getElementById('cowTb').innerHTML=html||'<tr><td colspan="12" style="text-align:center;color:var(--color-text-secondary);padding:12px">Koi nahi mila</td></tr>';
+}
+
+function addCow(){
+  const naam=document.getElementById('cN').value.trim();
+  const fKg=parseFloat(document.getElementById('cFk').value);
+  if(!naam||isNaN(fKg)||fKg<=0){T('Naam aur feed zaroor bharein');return;}
+  cows.push({id:cId++,naam,nasal:document.getElementById('cNs').value||'Desi',umar:parseFloat(document.getElementById('cUmar').value)||0,feedKg:fKg,store:document.getElementById('cSt').value,tag:document.getElementById('cTag').value||'G-'+cId,khareed:parseFloat(document.getElementById('cKq').value)||0,halat:document.getElementById('cHal').value});
+  ['cN','cNs','cUmar','cFk','cSt','cTag','cKq'].forEach(id=>document.getElementById(id).value='');
+  tgl('addCowF');fillAllSelects();renderCows();renderDash();T(naam+' shamil ho gai!');
+}
+function delCow(id){if(!confirm('Gay hatani hai?'))return;cows=cows.filter(c=>c.id!==id);renderCows();renderDash();fillAllSelects();T('Gay hata di gai');}
+
+function renderDoodh(){
+  let html='';
+  [...dRecs].reverse().forEach(d=>{
+    const c=cowById(d.cowId);
+    const tot=+((d.sb||0)+(d.sh||0)+(d.rt||0)).toFixed(1);
+    html+=`<tr><td>${d.date}</td><td>${c.naam}</td><td>${d.sb}L</td><td>${d.sh}L</td><td>${d.rt||0}L</td><td><b>${tot}L</b></td><td><button class="btn btn-r" onclick="delDoodh(${d.id})">Del</button></td></tr>`;
+  });
+  document.getElementById('doodhTb').innerHTML=html||'<tr><td colspan="7" style="text-align:center;color:var(--color-text-secondary);padding:12px">Koi record nahi</td></tr>';
+}
+function addDoodh(){
+  const cowId=parseInt(document.getElementById('dCow').value);
+  const sb=parseFloat(document.getElementById('dSb').value)||0;
+  const sh=parseFloat(document.getElementById('dSh').value)||0;
+  const rt=parseFloat(document.getElementById('dRt').value)||0;
+  const date=document.getElementById('dDt').value;
+  if(!date){T('Tariikh chunein');return;}
+  dRecs.push({id:dId++,cowId,sb,sh,rt,date});
+  ['dSb','dSh','dRt'].forEach(id=>document.getElementById(id).value='');
+  renderDoodh();renderDash();T('Doodh darj ho gaya');
+}
+function delDoodh(id){dRecs=dRecs.filter(d=>d.id!==id);renderDoodh();renderDash();}
+['dSb','dSh','dRt'].forEach(id=>{const e=document.getElementById(id);if(e)e.oninput=()=>{
+  const s=parseFloat(document.getElementById('dSb').value)||0;
+  const sh=parseFloat(document.getElementById('dSh').value)||0;
+  const r=parseFloat(document.getElementById('dRt').value)||0;
+  const tot=(s+sh+r).toFixed(1);
+  document.getElementById('doodhCalc').innerHTML=`Subah: ${s}L + Sham: ${sh}L + Raat: ${r}L = <b style="color:var(--gr)">${tot} liter total</b>`;
+};});
+
+function feedCalc(){
+  const kg=parseFloat(document.getElementById('fKg').value)||0;
+  const bw=parseFloat(document.getElementById('fBw').value)||S.boriWt;
+  const bq=parseFloat(document.getElementById('fBq').value)||S.boriQ;
+  if(kg>0&&bw>0){
+    const din=Math.floor(bw/kg);
+    const mb=(kg*30/bw).toFixed(1);
+    const mkh=Math.ceil(mb)*bq;
+    document.getElementById('feedCalcBox').innerHTML=`Bori chalegi: <b style="color:var(--gr)">${din} din</b> | Mah. boriyaan: <b style="color:var(--gr)">${mb}</b> | Mah. kharcha: <b style="color:var(--gr)">${fmtRs(mkh)}</b>`;
+  }
+}
+function renderFeed(){
+  let html='';
+  [...fRecs].reverse().forEach(f=>{
+    const c=cowById(f.cowId);
+    const din=Math.floor(f.bw/f.kg);
+    const mb=(f.kg*30/f.bw).toFixed(1);
+    const mkh=Math.ceil(mb)*f.bq;
+    html+=`<tr><td>${f.date}</td><td>${c.naam}</td><td>${f.kg}kg</td><td><span class="${din>=5?'bg':din>=3?'ba':'br'}">${din}d</span></td><td>${mb}</td><td>${fmtRs(mkh)}</td><td><button class="btn btn-r" onclick="delFeed(${f.id})">Del</button></td></tr>`;
+  });
+  document.getElementById('feedTb').innerHTML=html||'<tr><td colspan="7" style="text-align:center;color:var(--color-text-secondary);padding:12px">Koi record nahi</td></tr>';
+}
+function addFeed(){
+  const cowId=parseInt(document.getElementById('fCow').value);
+  const kg=parseFloat(document.getElementById('fKg').value);
+  const bw=parseFloat(document.getElementById('fBw').value)||S.boriWt;
+  const bq=parseFloat(document.getElementById('fBq').value)||S.boriQ;
+  const date=document.getElementById('fDt').value;
+  if(isNaN(kg)||kg<=0){T('Feed kg darj karein');return;}
+  fRecs.push({id:fId++,cowId,kg,bw,bq,date});
+  document.getElementById('fKg').value='';
+  renderFeed();renderDash();feedCalc();T('Feed darj ho gai');
+}
+function delFeed(id){fRecs=fRecs.filter(f=>f.id!==id);renderFeed();renderDash();}
+
+function renderKharcha(q=''){
+  const cats={};khRecs.forEach(k=>{cats[k.qisam]=(cats[k.qisam]||0)+k.raqam;});
+  const total=Object.values(cats).reduce((a,v)=>a+v,0);
+  const months=khRecs.reduce((a,k)=>a+k.raqam,0);
+  document.getElementById('kharcha-stats').innerHTML=
+    `<div class="stat"><div class="v">${fmtRs(total)}</div><div class="l">Kul Kharcha</div></div>
+     <div class="stat"><div class="v">${khRecs.length}</div><div class="l">Entries</div></div>
+     <div class="stat"><div class="v">${Object.keys(cats).length}</div><div class="l">Categories</div></div>
+     <div class="stat"><div class="v" style="font-size:13px">${fmtRs(khRecs.filter(k=>k.date.startsWith('2026-06')).reduce((a,k)=>a+k.raqam,0))}</div><div class="l">Is Mahine</div></div>`;
+  let html='';
+  const list=q?khRecs.filter(k=>k.qisam.includes(q)||k.note.includes(q)):khRecs;
+  [...list].reverse().forEach(k=>{
+    const badges={'Feed':'ba','Dawa / Ilaj':'br','Majdoori':'bb','Bijli / Paani':'bb','Transport':'bp'};
+    const b=badges[k.qisam]||'bg';
+    html+=`<div class="kharcha-row"><div style="display:flex;align-items:center;gap:8px"><span class="${b}">${k.qisam}</span><span style="font-size:11px;color:var(--color-text-secondary)">${k.date} ${k.note?'— '+k.note:''}</span></div><div style="display:flex;align-items:center;gap:8px"><b style="font-size:13px">${fmtRs(k.raqam)}</b><button class="btn btn-r" onclick="delKharcha(${k.id})">Del</button></div></div>`;
+  });
+  document.getElementById('kharchaList').innerHTML=html||'<div style="text-align:center;color:var(--color-text-secondary);padding:14px;font-size:12px">Koi entry nahi</div>';
+}
+function addKharcha(){
+  const qisam=document.getElementById('kqisam').value;
+  const raqam=parseFloat(document.getElementById('kRaqam').value);
+  const date=document.getElementById('kDt').value;
+  const note=document.getElementById('kNote').value.trim();
+  if(isNaN(raqam)||raqam<=0){T('Raqam darj karein');return;}
+  khRecs.push({id:kId++,qisam,raqam,date,note});
+  document.getElementById('kRaqam').value='';document.getElementById('kNote').value='';
+  renderKharcha();T('Kharcha darj ho gaya');
+}
+function delKharcha(id){khRecs=khRecs.filter(k=>k.id!==id);renderKharcha();T('Hata diya');}
+
+function raseedCalc(){
+  const l=parseFloat(document.getElementById('rLt').value)||0;
+  const q=parseFloat(document.getElementById('rQl').value)||0;
+  const b=parseFloat(document.getElementById('rBr').value)||0;
+  const bq=parseFloat(document.getElementById('rBrq').value)||0;
+  const d=l*q,ba=b*bq,tot=d+ba;
+  if(tot>0)document.getElementById('rCalcBox').innerHTML=`Doodh: ${fmtRs(d)}${ba>0?' | Boriyaan: '+fmtRs(ba):''} | <b style="color:var(--gr)">Kul: ${fmtRs(tot)}</b>`;
+}
+function renderRaseedain(q=''){
+  let list=raseedain;
+  if(rsFilter==='paid')list=list.filter(r=>r.paid);
+  if(rsFilter==='unpaid')list=list.filter(r=>!r.paid);
+  if(q)list=list.filter(r=>r.naam.toLowerCase().includes(q.toLowerCase()));
+  let html='';
+  [...list].reverse().forEach(r=>{
+    const d=r.liter*r.ql,ba=r.bori*r.brq,tot=d+ba;
+    html+=`<div class="raseed-card ${r.paid?'paid':'unpaid'}">
+      <div class="raseed-hdr">
+        <div><div class="raseed-name">${r.naam}</div><div class="raseed-meta">${r.date}${r.ph?' · '+r.ph:''}</div></div>
+        <div style="display:flex;gap:5px;align-items:center">
+          ${r.paid?'<span class="bg">Ada ho gaya</span>':'<span class="br">Baqi hai</span>'}
+          ${!r.paid?`<button class="btn btn-b btn-sm" onclick="markPaid(${r.id})"><i class="ti ti-check" aria-hidden="true"></i> Ada</button>`:''}
+          <button class="btn btn-r btn-sm" onclick="delRaseed(${r.id})">Del</button>
+        </div>
+      </div>
+      <div class="raseed-row"><span>Doodh: ${r.liter}L x Rs${r.ql}</span><b>${fmtRs(d)}</b></div>
+      ${r.bori>0?`<div class="raseed-row"><span>Boriyaan: ${r.bori} x ${fmtRs(r.brq)}</span><b>${fmtRs(ba)}</b></div>`:''}
+      <div class="raseed-total"><span>Kul Raqam</span><span>${fmtRs(tot)}</span></div>
+    </div>`;
+  });
+  document.getElementById('raseedList').innerHTML=html||'<div style="text-align:center;color:var(--color-text-secondary);padding:14px;font-size:12px">Koi raseed nahi</div>';
+}
+function filterRaseed(f){rsFilter=f;['all','un','pd'].forEach(k=>document.getElementById('rf-'+k).style.borderColor='');const map={all:'rf-all',unpaid:'rf-un',paid:'rf-pd'};const el=document.getElementById(map[f]);if(el)el.style.borderColor='var(--gr)';renderRaseedain();}
+function addRaseed(){
+  const naam=document.getElementById('rNm').value.trim();
+  const liter=parseFloat(document.getElementById('rLt').value)||0;
+  const ql=parseFloat(document.getElementById('rQl').value)||0;
+  if(!naam||liter<=0||ql<=0){T('Naam, liter aur qeemat zaroor bharein');return;}
+  raseedain.push({id:rId++,naam,ph:document.getElementById('rPh').value,liter,ql,bori:parseFloat(document.getElementById('rBr').value)||0,brq:parseFloat(document.getElementById('rBrq').value)||S.boriQ,date:document.getElementById('rDt').value,paid:false});
+  document.getElementById('rNm').value='';document.getElementById('rPh').value='';document.getElementById('rLt').value='';document.getElementById('rBr').value='';
+  document.getElementById('rCalcBox').innerHTML='Upar bharein — hisaab yahan aayega';
+  renderRaseedain();renderDash();T('Raseed ban gai!');
+}
+function markPaid(id){const r=raseedain.find(x=>x.id===id);if(r)r.paid=true;renderRaseedain();renderDash();T('Ada ho gaya!');}
+function delRaseed(id){raseedain=raseedain.filter(r=>r.id!==id);renderRaseedain();renderDash();}
+
+function renderReport(){
+  const totalD=dRecs.reduce((a,d)=>a+(d.sb||0)+(d.sh||0)+(d.rt||0),0);
+  const totalF=fRecs.reduce((a,f)=>a+f.kg*30/f.bw*f.bq,0);
+  const totalKh=khRecs.reduce((a,k)=>a+k.raqam,0);
+  const totalRs=raseedain.filter(r=>r.paid).reduce((a,r)=>a+r.liter*r.ql+r.bori*r.brq,0);
+  document.getElementById('reportStats').innerHTML=
+    `<div class="stat"><div class="v">${totalD.toFixed(0)}L</div><div class="l">Kul Doodh</div></div>
+     <div class="stat"><div class="v">${fmtRs(totalRs)}</div><div class="l">Doodh Kamai</div></div>
+     <div class="stat"><div class="v">${fmtRs(totalKh)}</div><div class="l">Kul Kharcha</div></div>
+     <div class="stat"><div class="v" style="color:${totalRs-totalKh>=0?'var(--gr)':'#e24b4a'}">${fmtRs(totalRs-totalKh)}</div><div class="l">Net Faida</div></div>`;
+  const dData=cows.map(c=>{const tot=dRecs.filter(d=>d.cowId===c.id).reduce((a,d)=>a+(d.sb||0)+(d.sh||0)+(d.rt||0),0);return{lbl:c.naam,val:+tot.toFixed(1)};});
+  document.getElementById('rptDoodhChart').innerHTML=barChart(dData,Math.max(...dData.map(d=>d.val),1));
+  const cats={};khRecs.forEach(k=>{cats[k.qisam]=(cats[k.qisam]||0)+k.raqam;});
+  const kData=Object.entries(cats).map(([k,v])=>({lbl:k.substring(0,8),val:v}));
+  document.getElementById('rptKharchaChart').innerHTML=barChart(kData,Math.max(...kData.map(d=>d.val),1));
+  let html='';
+  cows.forEach(c=>{
+    const totD=dRecs.filter(d=>d.cowId===c.id).reduce((a,d)=>a+(d.sb||0)+(d.sh||0)+(d.rt||0),0);
+    const days=[...new Set(dRecs.filter(d=>d.cowId===c.id).map(d=>d.date))].length||1;
+    const avg=(totD/days).toFixed(1);
+    const latestF=fRecs.filter(f=>f.cowId===c.id).slice(-1)[0];
+    const mkh=latestF?Math.ceil(latestF.kg*30/latestF.bw)*latestF.bq:Math.ceil(c.feedKg*30/S.boriWt)*S.boriQ;
+    const doodh_rs=totD*S.milkQ;
+    const net=doodh_rs-mkh;
+    html+=`<tr><td><b>${c.naam}</b></td><td>${totD.toFixed(1)}L</td><td>${avg}L</td><td>${fmtRs(doodh_rs)}</td><td>${fmtRs(mkh)}</td><td style="color:${net>=0?'var(--gr)':'#e24b4a'};font-weight:500">${fmtRs(net)}</td></tr>`;
+  });
+  document.getElementById('rptTable').innerHTML=html;
+}
+
+function renderNotes(q=''){
+  const list=q?notes.filter(n=>n.txt.includes(q)||n.cat.includes(q)):notes;
+  let html='';
+  [...list].reverse().forEach(n=>{
+    const c=n.cowId?cowById(n.cowId):null;
+    html+=`<div class="note-card"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><span class="bb" style="font-size:10px">${n.cat}</span>${c?` <span class="bg" style="font-size:10px">${c.naam}</span>`:''}<div class="note-date">${n.date}</div></div><button class="btn btn-r" onclick="delNote(${n.id})">Del</button></div><div class="note-text">${n.txt}</div></div>`;
+  });
+  document.getElementById('notesList').innerHTML=html||'<div style="text-align:center;color:var(--color-text-secondary);padding:14px;font-size:12px">Koi note nahi</div>';
+}
+function addNote(){
+  const txt=document.getElementById('noteTxt').value.trim();
+  if(!txt){T('Note likhein pehle');return;}
+  notes.push({id:nId++,cowId:document.getElementById('noteCow').value||null,cat:document.getElementById('noteCat').value,date:document.getElementById('noteDt').value,txt});
+  document.getElementById('noteTxt').value='';
+  renderNotes();T('Note save ho gaya');
+}
+function delNote(id){notes=notes.filter(n=>n.id!==id);renderNotes();}
+
+function renderSettStats(){
+  document.getElementById('ss-cow').textContent=cows.length;
+  document.getElementById('ss-doodh').textContent=dRecs.length;
+  document.getElementById('ss-feed').textContent=fRecs.length;
+  document.getElementById('ss-kh').textContent=khRecs.length;
+  document.getElementById('ss-rs').textContent=raseedain.length;
+  document.getElementById('ss-un').textContent=raseedain.filter(r=>!r.paid).length;
+  document.getElementById('ss-nt').textContent=notes.length;
+  document.getElementById('sBw').value=S.boriWt;
+  document.getElementById('sMq').value=S.milkQ;
+  document.getElementById('sBq').value=S.boriQ;
+  document.getElementById('sFn').value=S.farmName;
+}
+function changeUser(){const v=document.getElementById('sUsr').value.trim();if(!v)return;AU=v;document.getElementById('ubadge').textContent=v;document.getElementById('sUsr').value='';T('Username tabdeel ho gaya');}
+function changePass(){const v=document.getElementById('sPass').value;if(v.length<4){T('Password 4+ huroof ka hona chahiye');return;}AP=v;document.getElementById('sPass').value='';T('Password tabdeel ho gaya');}
+function saveSet(key,inputId){const v=parseFloat(document.getElementById(inputId).value);if(isNaN(v)||v<=0)return;S[key]=v;T('Save ho gaya!');}
+function saveFarmName(){const v=document.getElementById('sFn').value.trim();if(!v)return;S.farmName=v;document.getElementById('hdrSub').textContent=v;T('Farm naam save ho gaya');}
+function askClear(t){document.querySelectorAll('.confirm-box').forEach(b=>b.style.display='none');document.getElementById('cfm-'+t).style.display='block';}
+function hideCfm(t){document.getElementById('cfm-'+t).style.display='none';}
+function doClear(t){
+  if(t==='doodh')dRecs=[];
+  else if(t==='feed')fRecs=[];
+  else if(t==='kharcha')khRecs=[];
+  else if(t==='raseed')raseedain=[];
+  else if(t==='notes')notes=[];
+  else if(t==='all'){cows=[];dRecs=[];fRecs=[];khRecs=[];raseedain=[];notes=[];fillAllSelects();}
+  hideCfm(t);renderAll();renderSettStats();renderKharcha();renderRaseedain();renderNotes();T('Data clear ho gaya');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('show');}
+document.getElementById('lp').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('lu').addEventListener('keydown',e=>{if(e.key==='Enter')document.getElementById('lp').focus();});
+</script>
